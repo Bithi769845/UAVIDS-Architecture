@@ -40,7 +40,7 @@
     }
 
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Times New Roman', Times, serif;
       background-color: var(--bg-main);
       color: var(--text-main);
       min-height: 100vh;
@@ -206,7 +206,7 @@
 
     .spec-val {
       font-weight: 700;
-      font-family: 'Fira Code', monospace;
+      font-family: 'Times New Roman', Times, serif;
       color: var(--accent-teal);
     }
 
@@ -424,7 +424,7 @@
   <script>
     // Embedded Clean SVG Data (No unescaped entities or overlapping text)
     const DIAGRAM_DATA = {
-      'se_attention.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+      'se_attention.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Times New Roman', Times, serif;">
   <defs>
     <linearGradient id="grad-input" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f8fafc" /><stop offset="100%" stop-color="#e2e8f0" /></linearGradient>
     <linearGradient id="grad-squeeze" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e6fffa" /><stop offset="100%" stop-color="#b2f5ea" /></linearGradient>
@@ -461,7 +461,7 @@
   <g transform="translate(250, 390)" filter="url(#shadow)"><rect x="0" y="0" width="600" height="75" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" /><text x="300" y="35" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-style="italic">s = σ( W<tspan dy="4" font-size="11">2</tspan><tspan dy="-4"> δ( W</tspan><tspan dy="4" font-size="11">1</tspan><tspan dy="-4"> z ) )</tspan></text><text x="300" y="58" text-anchor="middle" fill="#475569" font-size="13" font-weight="500">where   <tspan font-weight="700" fill="#2563eb">δ = ReLU</tspan>,   <tspan font-weight="700" fill="#2563eb">σ = Sigmoid</tspan>,   reduction ratio <tspan font-weight="700" fill="#0d9488">r = 8</tspan></text></g>
 </svg>`,
 
-      'residual_se_block.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 1150" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+      'residual_se_block.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 1150" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Times New Roman', Times, serif;">
   <defs>
     <linearGradient id="grad-input" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#1e3a8a" /><stop offset="100%" stop-color="#1e40af" /></linearGradient>
     <linearGradient id="grad-conv" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#eff6ff" /><stop offset="100%" stop-color="#dbeafe" /></linearGradient>
@@ -510,7 +510,7 @@
   <g transform="translate(50, 1005)" filter="url(#shadow)"><rect x="0" y="0" width="850" height="115" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" /><rect x="15" y="15" width="310" height="85" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" /><text x="170" y="38" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="700">Residual-SE Computation</text><text x="170" y="68" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-style="italic">Y = ReLU( F<tspan dy="4" font-size="11">SE</tspan><tspan dy="-4">(X) + S(X) )</tspan></text><text x="340" y="32" fill="#334155" font-size="12" font-weight="700">X : Input feature map</text><text x="340" y="52" fill="#334155" font-size="12" font-weight="700">F<tspan dy="2" font-size="9">SE</tspan><tspan dy="-2">(X) : Conv transform with SE attention</tspan></text><text x="340" y="72" fill="#334155" font-size="12" font-weight="700">S(X) : Shortcut (identity / 1×1 conv projection)</text><text x="680" y="32" fill="#334155" font-size="12" font-weight="700">L : Sequence length (16)</text><text x="680" y="52" fill="#334155" font-size="12" font-weight="700">C : Number of channels</text><text x="680" y="72" fill="#334155" font-size="12" font-weight="700">F : Number of filters</text><text x="680" y="92" fill="#334155" font-size="12" font-weight="700">r : Reduction ratio in SE (8)</text></g>
 </svg>`,
 
-      'full_model_architecture.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 780" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+      'full_model_architecture.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 780" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Times New Roman', Times, serif;">
   <defs>
     <linearGradient id="grad-stem" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#eff6ff" /><stop offset="100%" stop-color="#dbeafe" /></linearGradient>
     <linearGradient id="grad-block" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff7ed" /><stop offset="100%" stop-color="#ffedd5" /></linearGradient>
@@ -599,7 +599,7 @@
   </g>
 </svg>`,
 
-      'five_stage_pipeline.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 620" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+      'five_stage_pipeline.svg': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1450 620" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Times New Roman', Times, serif;">
   <defs>
     <linearGradient id="grad-s1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#eff6ff" /><stop offset="100%" stop-color="#dbeafe" /></linearGradient>
     <linearGradient id="grad-s2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#e6fffa" /><stop offset="100%" stop-color="#ccfbf1" /></linearGradient>
