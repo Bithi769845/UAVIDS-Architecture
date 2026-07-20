@@ -46,15 +46,12 @@
   <line x1="350" y1="58" x2="750" y2="58" stroke="#cbd5e1" stroke-width="1.5" />
 
   <!-- Top Brackets / Annotation Labels -->
-  <!-- Channel Attention Learning Bracket -->
   <path d="M 210,105 Q 210,95 220,95 L 500,95 Q 510,95 510,85 Q 510,95 520,95 L 800,95 Q 810,95 810,105" fill="none" stroke="#1e40af" stroke-width="1.8" />
   <text x="510" y="80" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="700">Channel Attention Learning</text>
 
-  <!-- Excitation Module Bracket -->
   <path d="M 360,135 Q 360,128 368,128 L 490,128 Q 498,128 498,120 Q 498,128 506,128 L 628,128 Q 636,128 636,135" fill="none" stroke="#2563eb" stroke-width="1.5" />
   <text x="498" y="118" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="600">Excitation Module</text>
 
-  <!-- Main Nodes Flow -->
   <!-- Node 1: Input Features -->
   <g transform="translate(30, 160)" filter="url(#shadow)">
     <rect x="0" y="0" width="130" height="100" rx="10" fill="url(#grad-input)" stroke="#1e293b" stroke-width="2" />
@@ -62,7 +59,6 @@
     <text x="65" y="65" text-anchor="middle" fill="#334155" font-size="15" font-weight="600" font-style="italic">U ∈ ℝ<tspan dy="-6" font-size="10">L×C</tspan></text>
   </g>
 
-  <!-- Arrow 1 -> 2 -->
   <line x1="160" y1="210" x2="200" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Node 2: Squeeze -->
@@ -73,7 +69,6 @@
     <text x="67.5" y="78" text-anchor="middle" fill="#0f766e" font-size="12" font-style="italic">z<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> = (1/L) ∑ u</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">(i)</tspan></text>
   </g>
 
-  <!-- Arrow 2 -> 3 -->
   <line x1="335" y1="210" x2="355" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Node 3: FC (C/r) + ReLU -->
@@ -83,7 +78,6 @@
     <text x="67.5" y="70" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">(r = 8)</text>
   </g>
 
-  <!-- Arrow 3 -> 4 -->
   <line x1="490" y1="210" x2="510" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Node 4: FC (C) + Sigmoid -->
@@ -93,7 +87,6 @@
     <text x="67.5" y="70" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">Channel Excitation</text>
   </g>
 
-  <!-- Arrow 4 -> 5 -->
   <line x1="645" y1="210" x2="675" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Node 5: Attention Weights -->
@@ -103,7 +96,6 @@
     <text x="72.5" y="65" text-anchor="middle" fill="#b45309" font-size="14" font-weight="600" font-style="italic">s ∈ ℝ<tspan dy="-6" font-size="9">1×C</tspan></text>
   </g>
 
-  <!-- Arrow 5 -> Multiply -->
   <line x1="820" y1="210" x2="855" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Multiplication Node (⊙) -->
@@ -113,7 +105,6 @@
     <circle cx="15" cy="15" r="10" fill="none" stroke="#1e3a8a" stroke-width="1.5" />
   </g>
 
-  <!-- Arrow Multiply -> 6 -->
   <line x1="885" y1="210" x2="920" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
 
   <!-- Node 6: Recalibrated Features -->
@@ -135,7 +126,7 @@
       s = σ( W<tspan dy="4" font-size="11">2</tspan><tspan dy="-4"> δ( W</tspan><tspan dy="4" font-size="11">1</tspan><tspan dy="-4"> z ) )</tspan>
     </text>
     <text x="300" y="58" text-anchor="middle" fill="#475569" font-size="13" font-weight="500">
-      where &amp;nbsp;&amp;nbsp; <tspan font-weight="700" fill="#2563eb">δ = ReLU</tspan>, &amp;nbsp;&amp;nbsp; <tspan font-weight="700" fill="#2563eb">σ = Sigmoid</tspan>, &amp;nbsp;&amp;nbsp; reduction ratio <tspan font-weight="700" fill="#0d9488">r = 8</tspan>
+      where   <tspan font-weight="700" fill="#2563eb">δ = ReLU</tspan>,   <tspan font-weight="700" fill="#2563eb">σ = Sigmoid</tspan>,   reduction ratio <tspan font-weight="700" fill="#0d9488">r = 8</tspan>
     </text>
   </g>
 </svg>
