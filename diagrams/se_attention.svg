@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="grad-input" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-squeeze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e6fffa" />
+      <stop offset="100%" stop-color="#b2f5ea" />
+    </linearGradient>
+    <linearGradient id="grad-excitation" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebf8ff" />
+      <stop offset="100%" stop-color="#bee3f8" />
+    </linearGradient>
+    <linearGradient id="grad-weights" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffaf0" />
+      <stop offset="100%" stop-color="#feebc8" />
+    </linearGradient>
+    <linearGradient id="grad-output" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fff4" />
+      <stop offset="100%" stop-color="#c6f6d5" />
+    </linearGradient>
+
+    <!-- Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e40af" />
+    </marker>
+    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a8a" />
+    </marker>
+
+    <!-- Drop Shadows -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Main Title -->
+  <text x="550" y="45" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="700" letter-spacing="0.5">
+    Squeeze-and-Excitation Attention Mechanism
+  </text>
+  <line x1="350" y1="58" x2="750" y2="58" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Top Brackets / Annotation Labels -->
+  <!-- Channel Attention Learning Bracket -->
+  <path d="M 210,105 Q 210,95 220,95 L 500,95 Q 510,95 510,85 Q 510,95 520,95 L 800,95 Q 810,95 810,105" fill="none" stroke="#1e40af" stroke-width="1.8" />
+  <text x="510" y="80" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="700">Channel Attention Learning</text>
+
+  <!-- Excitation Module Bracket -->
+  <path d="M 360,135 Q 360,128 368,128 L 490,128 Q 498,128 498,120 Q 498,128 506,128 L 628,128 Q 636,128 636,135" fill="none" stroke="#2563eb" stroke-width="1.5" />
+  <text x="498" y="118" text-anchor="middle" fill="#2563eb" font-size="13" font-weight="600">Excitation Module</text>
+
+  <!-- Main Nodes Flow -->
+  <!-- Node 1: Input Features -->
+  <g transform="translate(30, 160)" filter="url(#shadow)">
+    <rect x="0" y="0" width="130" height="100" rx="10" fill="url(#grad-input)" stroke="#1e293b" stroke-width="2" />
+    <text x="65" y="38" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="700">Input Features</text>
+    <text x="65" y="65" text-anchor="middle" fill="#334155" font-size="15" font-weight="600" font-style="italic">U ∈ ℝ<tspan dy="-6" font-size="10">L×C</tspan></text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="160" y1="210" x2="200" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 2: Squeeze -->
+  <g transform="translate(200, 160)" filter="url(#shadow)">
+    <rect x="0" y="0" width="135" height="100" rx="10" fill="url(#grad-squeeze)" stroke="#0d9488" stroke-width="2" />
+    <text x="67.5" y="32" text-anchor="middle" fill="#0f766e" font-size="15" font-weight="700">Squeeze</text>
+    <text x="67.5" y="54" text-anchor="middle" fill="#115e59" font-size="11" font-weight="600">Global Avg Pooling</text>
+    <text x="67.5" y="78" text-anchor="middle" fill="#0f766e" font-size="12" font-style="italic">z<tspan dy="3" font-size="9">c</tspan><tspan dy="-3"> = (1/L) ∑ u</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">(i)</tspan></text>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="335" y1="210" x2="355" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 3: FC (C/r) + ReLU -->
+  <g transform="translate(355, 160)" filter="url(#shadow)">
+    <rect x="0" y="0" width="135" height="100" rx="10" fill="url(#grad-excitation)" stroke="#2563eb" stroke-width="2" />
+    <text x="67.5" y="45" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="700">FC (C/r) + ReLU</text>
+    <text x="67.5" y="70" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">(r = 8)</text>
+  </g>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="490" y1="210" x2="510" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 4: FC (C) + Sigmoid -->
+  <g transform="translate(510, 160)" filter="url(#shadow)">
+    <rect x="0" y="0" width="135" height="100" rx="10" fill="url(#grad-excitation)" stroke="#2563eb" stroke-width="2" />
+    <text x="67.5" y="45" text-anchor="middle" fill="#1e40af" font-size="14" font-weight="700">FC (C) + Sigmoid</text>
+    <text x="67.5" y="70" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">Channel Excitation</text>
+  </g>
+
+  <!-- Arrow 4 -> 5 -->
+  <line x1="645" y1="210" x2="675" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 5: Attention Weights -->
+  <g transform="translate(675, 160)" filter="url(#shadow)">
+    <rect x="0" y="0" width="145" height="100" rx="10" fill="url(#grad-weights)" stroke="#d97706" stroke-width="2" />
+    <text x="72.5" y="38" text-anchor="middle" fill="#92400e" font-size="14" font-weight="700">Attention Weights</text>
+    <text x="72.5" y="65" text-anchor="middle" fill="#b45309" font-size="14" font-weight="600" font-style="italic">s ∈ ℝ<tspan dy="-6" font-size="9">1×C</tspan></text>
+  </g>
+
+  <!-- Arrow 5 -> Multiply -->
+  <line x1="820" y1="210" x2="855" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Multiplication Node (⊙) -->
+  <g transform="translate(855, 195)" filter="url(#shadow)">
+    <circle cx="15" cy="15" r="15" fill="#ffffff" stroke="#1e3a8a" stroke-width="2" />
+    <circle cx="15" cy="15" r="4" fill="#1e3a8a" />
+    <circle cx="15" cy="15" r="10" fill="none" stroke="#1e3a8a" stroke-width="1.5" />
+  </g>
+
+  <!-- Arrow Multiply -> 6 -->
+  <line x1="885" y1="210" x2="920" y2="210" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 6: Recalibrated Features -->
+  <g transform="translate(920, 160)" filter="url(#shadow)">
+    <rect x="0" y="0" width="150" height="100" rx="10" fill="url(#grad-output)" stroke="#16a34a" stroke-width="2" />
+    <text x="75" y="38" text-anchor="middle" fill="#14532d" font-size="13" font-weight="700">Recalibrated Features</text>
+    <text x="75" y="65" text-anchor="middle" fill="#15803d" font-size="15" font-weight="600" font-style="italic">Ũ = s ⊙ U</text>
+  </g>
+
+  <!-- Curved Skip Connection (Channel-wise Scaling) -->
+  <path d="M 95,260 C 95,340 870,340 870,230" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-dashed)" />
+  <rect x="420" y="315" width="180" height="26" rx="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="1" />
+  <text x="510" y="332" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="600">Channel-wise Scaling</text>
+
+  <!-- Formula Box at Bottom -->
+  <g transform="translate(250, 390)" filter="url(#shadow)">
+    <rect x="0" y="0" width="600" height="75" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+    <text x="300" y="35" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-style="italic">
+      s = σ( W<tspan dy="4" font-size="11">2</tspan><tspan dy="-4"> δ( W</tspan><tspan dy="4" font-size="11">1</tspan><tspan dy="-4"> z ) )</tspan>
+    </text>
+    <text x="300" y="58" text-anchor="middle" fill="#475569" font-size="13" font-weight="500">
+      where &amp;nbsp;&amp;nbsp; <tspan font-weight="700" fill="#2563eb">δ = ReLU</tspan>, &amp;nbsp;&amp;nbsp; <tspan font-weight="700" fill="#2563eb">σ = Sigmoid</tspan>, &amp;nbsp;&amp;nbsp; reduction ratio <tspan font-weight="700" fill="#0d9488">r = 8</tspan>
+    </text>
+  </g>
+</svg>

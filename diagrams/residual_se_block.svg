@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 950 1150" width="100%" height="100%" style="background-color: #ffffff; font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="grad-input" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+    <linearGradient id="grad-conv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#dbeafe" />
+    </linearGradient>
+    <linearGradient id="grad-norm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f1f5f9" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    <linearGradient id="grad-se" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff7ed" />
+      <stop offset="100%" stop-color="#ffedd5" />
+    </linearGradient>
+    <linearGradient id="grad-res" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#dcfce7" />
+    </linearGradient>
+    <linearGradient id="grad-act" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0fdf4" />
+      <stop offset="100%" stop-color="#bbf7d0" />
+    </linearGradient>
+    <linearGradient id="grad-drop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faf5ff" />
+      <stop offset="100%" stop-color="#f3e8ff" />
+    </linearGradient>
+    <linearGradient id="grad-output" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <!-- Markers -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0d9488" />
+    </marker>
+
+    <!-- Filters -->
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Section Title -->
+  <text x="475" y="40" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="700">
+    Residual Depthwise-Separable Conv1D Block with SE Attention
+  </text>
+  <line x1="250" y1="52" x2="700" y2="52" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- Left Side Bracket Labels (Stages) -->
+  <!-- Feature Extraction -->
+  <path d="M 170,140 L 155,140 L 155,310 L 145,310 L 155,310 L 155,480 L 170,480" fill="none" stroke="#2563eb" stroke-width="1.8" />
+  <text x="135" y="300" text-anchor="middle" fill="#1d4ed8" font-size="14" font-weight="700" transform="rotate(-90 135 300)">Feature Extraction</text>
+
+  <!-- Attention Recalibration -->
+  <path d="M 170,520 L 155,520 L 155,595 L 145,595 L 155,595 L 155,670 L 170,670" fill="none" stroke="#ea580c" stroke-width="1.8" />
+  <text x="135" y="595" text-anchor="middle" fill="#c2410c" font-size="14" font-weight="700" transform="rotate(-90 135 595)">Attention Recalibration</text>
+
+  <!-- Residual Learning -->
+  <path d="M 170,705 L 155,705 L 155,730 L 145,730 L 155,730 L 155,755 L 170,755" fill="none" stroke="#0d9488" stroke-width="1.8" />
+  <text x="135" y="730" text-anchor="middle" fill="#0f766e" font-size="13" font-weight="700" transform="rotate(-90 135 730)">Residual Addition</text>
+
+  <!-- Regularization -->
+  <path d="M 170,785 L 155,785 L 155,855 L 145,855 L 155,855 L 155,925 L 170,925" fill="none" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="135" y="855" text-anchor="middle" fill="#6d28d9" font-size="14" font-weight="700" transform="rotate(-90 135 855)">Regularization</text>
+
+
+  <!-- Top Input Block -->
+  <g transform="translate(300, 80)" filter="url(#shadow)">
+    <rect x="0" y="0" width="350" height="50" rx="8" fill="url(#grad-input)" stroke="#1e3a8a" stroke-width="2" />
+    <text x="175" y="31" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">
+      Input Feature Map &amp;nbsp;&amp;nbsp; <tspan font-style="italic" font-weight="500">X ∈ ℝ<tspan dy="-5" font-size="11">L × C<tspan dy="3" font-size="9">in</tspan></tspan></tspan>
+    </text>
+  </g>
+
+  <!-- Main Downward Line from Input -->
+  <line x1="475" y1="130" x2="475" y2="155" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 1: SeparableConv1D -->
+  <g transform="translate(260, 155)" filter="url(#shadow)">
+    <rect x="0" y="0" width="430" height="60" rx="8" fill="url(#grad-conv)" stroke="#2563eb" stroke-width="2" />
+    <!-- Mini Icon -->
+    <rect x="20" y="12" width="36" height="36" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+    <line x1="26" y1="22" x2="50" y2="22" stroke="#2563eb" stroke-width="2" />
+    <line x1="26" y1="30" x2="50" y2="30" stroke="#2563eb" stroke-width="2" />
+    <line x1="26" y1="38" x2="50" y2="38" stroke="#2563eb" stroke-width="2" />
+    <text x="235" y="32" text-anchor="middle" fill="#1e40af" font-size="16" font-weight="700">SeparableConv1D</text>
+    <text x="235" y="49" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="600">(F filters, kernel size = 3, padding = same)</text>
+  </g>
+
+  <line x1="475" y1="215" x2="475" y2="240" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 2: Batch Normalization -->
+  <g transform="translate(260, 240)" filter="url(#shadow)">
+    <rect x="0" y="0" width="430" height="55" rx="8" fill="url(#grad-norm)" stroke="#64748b" stroke-width="2" />
+    <!-- Gaussian curve icon -->
+    <path d="M 30,42 Q 40,42 45,22 Q 50,2" fill="none" stroke="#475569" stroke-width="1.5" />
+    <text x="235" y="34" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">Batch Normalization</text>
+  </g>
+
+  <line x1="475" y1="295" x2="475" y2="320" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 3: SeparableConv1D -->
+  <g transform="translate(260, 320)" filter="url(#shadow)">
+    <rect x="0" y="0" width="430" height="60" rx="8" fill="url(#grad-conv)" stroke="#2563eb" stroke-width="2" />
+    <rect x="20" y="12" width="36" height="36" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+    <line x1="26" y1="22" x2="50" y2="22" stroke="#2563eb" stroke-width="2" />
+    <line x1="26" y1="30" x2="50" y2="30" stroke="#2563eb" stroke-width="2" />
+    <line x1="26" y1="38" x2="50" y2="38" stroke="#2563eb" stroke-width="2" />
+    <text x="235" y="32" text-anchor="middle" fill="#1e40af" font-size="16" font-weight="700">SeparableConv1D</text>
+    <text x="235" y="49" text-anchor="middle" fill="#3b82f6" font-size="12" font-weight="600">(F filters, kernel size = 3, padding = same)</text>
+  </g>
+
+  <line x1="475" y1="380" x2="475" y2="405" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 4: Batch Normalization -->
+  <g transform="translate(260, 405)" filter="url(#shadow)">
+    <rect x="0" y="0" width="430" height="55" rx="8" fill="url(#grad-norm)" stroke="#64748b" stroke-width="2" />
+    <text x="235" y="34" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">Batch Normalization</text>
+  </g>
+
+  <line x1="475" y1="460" x2="475" y2="490" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 5: SE Attention Module Box -->
+  <g transform="translate(230, 490)" filter="url(#shadow)">
+    <rect x="0" y="0" width="490" height="180" rx="12" fill="url(#grad-se)" stroke="#ea580c" stroke-width="2.5" />
+    <text x="245" y="28" text-anchor="middle" fill="#c2410c" font-size="16" font-weight="800">SE Attention Module</text>
+
+    <!-- Mini Flow Inside SE Module -->
+    <!-- GAP -->
+    <g transform="translate(20, 48)">
+      <rect x="0" y="0" width="75" height="90" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.5" />
+      <text x="37.5" y="24" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700">Global Avg</text>
+      <text x="37.5" y="38" text-anchor="middle" fill="#9a3412" font-size="11" font-weight="700">Pooling</text>
+      <rect x="15" y="50" width="45" height="25" fill="#fed7aa" stroke="#ea580c" stroke-width="1" />
+      <text x="37.5" y="86" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="600">C × L</text>
+    </g>
+
+    <line x1="100" y1="93" x2="120" y2="93" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- FC (C/r) -->
+    <g transform="translate(122, 58)">
+      <rect x="0" y="0" width="45" height="70" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1" />
+      <text x="22.5" y="22" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">FC</text>
+      <text x="22.5" y="36" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">(C/r)</text>
+      <line x1="22.5" y1="42" x2="22.5" y2="62" stroke="#ea580c" stroke-width="2" stroke-dasharray="2,2" />
+    </g>
+
+    <line x1="170" y1="93" x2="188" y2="93" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- ReLU -->
+    <g transform="translate(190, 63)">
+      <rect x="0" y="0" width="55" height="60" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1" />
+      <path d="M 10,48 L 27,48 L 45,12" fill="none" stroke="#dc2626" stroke-width="2" />
+      <text x="27.5" y="56" text-anchor="middle" fill="#991b1b" font-size="9" font-weight="700">ReLU</text>
+    </g>
+
+    <line x1="248" y1="93" x2="265" y2="93" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- FC (C) -->
+    <g transform="translate(267, 58)">
+      <rect x="0" y="0" width="45" height="70" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1" />
+      <text x="22.5" y="22" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">FC</text>
+      <text x="22.5" y="36" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">(C)</text>
+      <line x1="22.5" y1="42" x2="22.5" y2="62" stroke="#ea580c" stroke-width="2" />
+    </g>
+
+    <line x1="314" y1="93" x2="332" y2="93" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- Sigmoid -->
+    <g transform="translate(334, 63)">
+      <rect x="0" y="0" width="55" height="60" rx="4" fill="#ffffff" stroke="#ea580c" stroke-width="1" />
+      <path d="M 10,48 C 25,48 25,12 45,12" fill="none" stroke="#2563eb" stroke-width="2" />
+      <text x="27.5" y="56" text-anchor="middle" fill="#1e40af" font-size="9" font-weight="700">Sigmoid</text>
+    </g>
+
+    <line x1="391" y1="93" x2="408" y2="93" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arrow)" />
+
+    <!-- Channel Weights -->
+    <g transform="translate(410, 48)">
+      <rect x="0" y="0" width="65" height="90" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.5" />
+      <text x="32.5" y="20" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">Channel</text>
+      <text x="32.5" y="33" text-anchor="middle" fill="#9a3412" font-size="10" font-weight="700">Weights</text>
+      <!-- Dots -->
+      <circle cx="32.5" cy="45" r="3" fill="#ea580c" />
+      <circle cx="32.5" cy="55" r="3" fill="#ea580c" />
+      <circle cx="32.5" cy="65" r="3" fill="#ea580c" />
+      <text x="32.5" y="83" text-anchor="middle" fill="#c2410c" font-size="10" font-weight="600">C × 1</text>
+    </g>
+  </g>
+
+  <!-- Line from SE Module to Add -->
+  <line x1="475" y1="670" x2="475" y2="705" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Right Side Identity Shortcut Path -->
+  <path d="M 650,105 L 830,105 L 830,730 L 505,730" fill="none" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-teal)" />
+  
+  <!-- Identity Shortcut Annotation Box -->
+  <g transform="translate(750, 360)">
+    <rect x="0" y="0" width="160" height="75" rx="8" fill="#f0fdf4" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3" />
+    <text x="80" y="24" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">If channels differ:</text>
+    <text x="80" y="44" text-anchor="middle" fill="#047857" font-size="13" font-weight="700">1×1 Conv</text>
+    <text x="80" y="62" text-anchor="middle" fill="#047857" font-size="13" font-weight="700">Projection</text>
+  </g>
+  
+  <text x="840" y="240" text-anchor="start" fill="#0d9488" font-size="14" font-weight="700" font-style="italic">Identity Shortcut</text>
+
+  <!-- Node 6: Residual Addition (⊕) -->
+  <g transform="translate(460, 715)" filter="url(#shadow)">
+    <circle cx="15" cy="15" r="18" fill="url(#grad-res)" stroke="#059669" stroke-width="2.5" />
+    <line x1="15" y1="5" x2="15" y2="25" stroke="#047857" stroke-width="3" />
+    <line x1="5" y1="15" x2="25" y2="15" stroke="#047857" stroke-width="3" />
+    <text x="40" y="20" fill="#047857" font-size="13" font-weight="700">Residual Addition (⊕)</text>
+  </g>
+
+  <line x1="475" y1="750" x2="475" y2="775" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 7: ReLU Activation -->
+  <g transform="translate(280, 775)" filter="url(#shadow)">
+    <rect x="0" y="0" width="390" height="50" rx="8" fill="url(#grad-act)" stroke="#16a34a" stroke-width="2" />
+    <path d="M 25,40 L 45,40 L 65,10" fill="none" stroke="#15803d" stroke-width="2.5" />
+    <text x="215" y="31" text-anchor="middle" fill="#14532d" font-size="16" font-weight="700">ReLU Activation</text>
+  </g>
+
+  <line x1="475" y1="825" x2="475" y2="850" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 8: Dropout -->
+  <g transform="translate(280, 850)" filter="url(#shadow)">
+    <rect x="0" y="0" width="390" height="55" rx="8" fill="url(#grad-drop)" stroke="#7c3aed" stroke-width="2" />
+    <!-- Dropout nodes icon -->
+    <circle cx="30" cy="28" r="4" fill="#7c3aed" />
+    <circle cx="45" cy="18" r="4" fill="none" stroke="#7c3aed" stroke-width="1.5" />
+    <circle cx="45" cy="38" r="4" fill="#7c3aed" />
+    <text x="215" y="34" text-anchor="middle" fill="#5b21b6" font-size="16" font-weight="700">Dropout <tspan font-size="13" font-weight="500">(rate = p)</tspan></text>
+  </g>
+
+  <line x1="475" y1="905" x2="475" y2="930" stroke="#334155" stroke-width="2" marker-end="url(#arrow)" />
+
+  <!-- Node 9: Output Feature Map -->
+  <g transform="translate(300, 930)" filter="url(#shadow)">
+    <rect x="0" y="0" width="350" height="50" rx="8" fill="url(#grad-output)" stroke="#0f172a" stroke-width="2" />
+    <text x="175" y="31" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">
+      Output Feature Map &amp;nbsp;&amp;nbsp; <tspan font-style="italic" font-weight="500">Y ∈ ℝ<tspan dy="-5" font-size="11">L × C<tspan dy="3" font-size="9">out</tspan></tspan></tspan>
+    </text>
+  </g>
+
+  <!-- Equation & Legend Footer Box -->
+  <g transform="translate(50, 1005)" filter="url(#shadow)">
+    <rect x="0" y="0" width="850" height="115" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5" />
+
+    <!-- Equation Left Side -->
+    <rect x="15" y="15" width="310" height="85" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" />
+    <text x="170" y="38" text-anchor="middle" fill="#1e40af" font-size="13" font-weight="700">Residual-SE Computation</text>
+    <text x="170" y="68" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="700" font-style="italic">
+      Y = ReLU( F<tspan dy="4" font-size="11">SE</tspan><tspan dy="-4">(X) + S(X) )</tspan>
+    </text>
+
+    <!-- Legend Right Side -->
+    <text x="350" y="32" fill="#334155" font-size="12" font-weight="700">X &amp;nbsp;&amp;nbsp;: Input feature map</text>
+    <text x="350" y="52" fill="#334155" font-size="12" font-weight="700">F<tspan dy="2" font-size="9">SE</tspan><tspan dy="-2">(X): Convolutional transformation with SE attention</tspan></text>
+    <text x="350" y="72" fill="#334155" font-size="12" font-weight="700">S(X) : Shortcut (identity or 1×1 conv projection)</text>
+
+    <text x="650" y="32" fill="#334155" font-size="12" font-weight="700">L &amp;nbsp;: Sequence length (16)</text>
+    <text x="650" y="52" fill="#334155" font-size="12" font-weight="700">C &amp;nbsp;: Number of channels</text>
+    <text x="650" y="72" fill="#334155" font-size="12" font-weight="700">F &amp;nbsp;: Number of filters</text>
+    <text x="650" y="92" fill="#334155" font-size="12" font-weight="700">r &amp;nbsp;: Reduction ratio in SE (8)</text>
+  </g>
+</svg>
