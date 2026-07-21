@@ -39,11 +39,7 @@
     </filter>
   </defs>
 
-  <!-- Main Title -->
-  <text x="550" y="45" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="700" letter-spacing="0.5">
-    Squeeze-and-Excitation Attention Mechanism
-  </text>
-  <line x1="350" y1="58" x2="750" y2="58" stroke="#cbd5e1" stroke-width="1.5" />
+
 
   <!-- Top Brackets / Annotation Labels -->
   <path d="M 210,105 Q 210,95 220,95 L 500,95 Q 510,95 510,85 Q 510,95 520,95 L 800,95 Q 810,95 810,105" fill="none" stroke="#1e40af" stroke-width="1.8" />

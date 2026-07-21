@@ -48,11 +48,7 @@
     </filter>
   </defs>
 
-  <!-- Section Title -->
-  <text x="475" y="40" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="700">
-    Residual Depthwise-Separable Conv1D Block with SE Attention
-  </text>
-  <line x1="250" y1="52" x2="700" y2="52" stroke="#cbd5e1" stroke-width="1.5" />
+
 
   <!-- Left Side Bracket Labels (Stages) -->
   <!-- Feature Extraction -->

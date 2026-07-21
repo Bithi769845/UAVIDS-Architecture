@@ -33,11 +33,7 @@
     </filter>
   </defs>
 
-  <!-- Title -->
-  <text x="725" y="38" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="800">
-    Proposed RSE-CNN-UAVIDS End-to-End Methodology Pipeline
-  </text>
-  <line x1="480" y1="48" x2="970" y2="48" stroke="#cbd5e1" stroke-width="1.5" />
+
 
 
   <!-- STAGE 1: DATASET -->
